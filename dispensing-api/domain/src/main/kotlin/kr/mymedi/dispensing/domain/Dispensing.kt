@@ -1,12 +1,16 @@
 package kr.mymedi.dispensing.domain
 
+import java.math.BigDecimal
 import java.time.LocalDateTime
 
 data class Dispensing(
     val id: Long? = null,
     val consultationId: Long,
+    val userId: Long,
     val pharmacyId: Long,
     val prescription: String,
+    val dispensingFee: BigDecimal = BigDecimal.ZERO,
+    val correlationId: String,
     val status: DispensingStatus = DispensingStatus.PENDING,
     val dispensedAt: LocalDateTime? = null,
     val createdAt: LocalDateTime = LocalDateTime.now(),

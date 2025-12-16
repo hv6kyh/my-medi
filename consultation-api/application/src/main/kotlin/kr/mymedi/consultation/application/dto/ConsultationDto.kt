@@ -2,6 +2,7 @@ package kr.mymedi.consultation.application.dto
 
 import kr.mymedi.consultation.domain.Consultation
 import kr.mymedi.consultation.domain.ConsultationStatus
+import java.math.BigDecimal
 import java.time.LocalDateTime
 
 data class ConsultationDto(
@@ -9,6 +10,8 @@ data class ConsultationDto(
     val userId: Long,
     val doctorId: Long,
     val symptom: String,
+    val consultationFee: BigDecimal,
+    val prescription: String?,
     val status: ConsultationStatus,
     val scheduledAt: LocalDateTime,
     val completedAt: LocalDateTime?,
@@ -22,6 +25,8 @@ data class ConsultationDto(
                 userId = consultation.userId,
                 doctorId = consultation.doctorId,
                 symptom = consultation.symptom,
+                consultationFee = consultation.consultationFee,
+                prescription = consultation.prescription,
                 status = consultation.status,
                 scheduledAt = consultation.scheduledAt,
                 completedAt = consultation.completedAt,
@@ -36,5 +41,6 @@ data class ConsultationCreateDto(
     val userId: Long,
     val doctorId: Long,
     val symptom: String,
+    val consultationFee: BigDecimal,
     val scheduledAt: LocalDateTime,
 )

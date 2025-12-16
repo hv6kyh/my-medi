@@ -7,6 +7,7 @@ data class Delivery(
     val dispensingId: Long,
     val userId: Long,
     val address: String,
+    val correlationId: String,
     val status: DeliveryStatus = DeliveryStatus.PENDING,
     val trackingNumber: String? = null,
     val deliveredAt: LocalDateTime? = null,

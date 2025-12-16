@@ -10,6 +10,7 @@ import jakarta.persistence.Id
 import jakarta.persistence.Table
 import kr.mymedi.dispensing.domain.Dispensing
 import kr.mymedi.dispensing.domain.DispensingStatus
+import java.math.BigDecimal
 import java.time.LocalDateTime
 
 @Entity
@@ -21,9 +22,15 @@ class DispensingEntity(
     @Column(nullable = false)
     val consultationId: Long,
     @Column(nullable = false)
+    val userId: Long,
+    @Column(nullable = false)
     val pharmacyId: Long,
     @Column(nullable = false, length = 2000)
     val prescription: String,
+    @Column(nullable = false, precision = 10, scale = 2)
+    val dispensingFee: BigDecimal = BigDecimal.ZERO,
+    @Column(nullable = false)
+    val correlationId: String,
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     val status: DispensingStatus,
@@ -37,8 +44,11 @@ class DispensingEntity(
         return Dispensing(
             id = id,
             consultationId = consultationId,
+            userId = userId,
             pharmacyId = pharmacyId,
             prescription = prescription,
+            dispensingFee = dispensingFee,
+            correlationId = correlationId,
             status = status,
             dispensedAt = dispensedAt,
             createdAt = createdAt,
@@ -51,8 +61,11 @@ class DispensingEntity(
             return DispensingEntity(
                 id = domain.id,
                 consultationId = domain.consultationId,
+                userId = domain.userId,
                 pharmacyId = domain.pharmacyId,
                 prescription = domain.prescription,
+                dispensingFee = domain.dispensingFee,
+                correlationId = domain.correlationId,
                 status = domain.status,
                 dispensedAt = domain.dispensedAt,
                 createdAt = domain.createdAt,

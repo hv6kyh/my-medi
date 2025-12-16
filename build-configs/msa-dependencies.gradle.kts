@@ -56,6 +56,12 @@ dependencies {
     testImplementation("org.testcontainers:junit-jupiter:$testContainersVersion")
     testImplementation("org.testcontainers:postgresql:$testContainersVersion")
 
+    // Kafka
+    val springKafkaVersion: String by project
+    implementation("org.springframework.kafka:spring-kafka:$springKafkaVersion")
+    testImplementation("org.springframework.kafka:spring-kafka-test:$springKafkaVersion")
+    testImplementation("org.testcontainers:kafka:$testContainersVersion")
+
     api("org.springframework.boot:spring-boot-starter-data-jpa")
 
     // JDSL dependencies (Line's Kotlin DSL for JPA)

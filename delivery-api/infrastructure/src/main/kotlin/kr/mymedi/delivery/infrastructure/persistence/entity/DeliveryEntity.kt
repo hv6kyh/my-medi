@@ -24,6 +24,8 @@ class DeliveryEntity(
     val userId: Long,
     @Column(nullable = false, length = 500)
     val address: String,
+    @Column(nullable = false)
+    val correlationId: String,
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     val status: DeliveryStatus,
@@ -40,6 +42,7 @@ class DeliveryEntity(
             dispensingId = dispensingId,
             userId = userId,
             address = address,
+            correlationId = correlationId,
             status = status,
             trackingNumber = trackingNumber,
             deliveredAt = deliveredAt,
@@ -55,6 +58,7 @@ class DeliveryEntity(
                 dispensingId = domain.dispensingId,
                 userId = domain.userId,
                 address = domain.address,
+                correlationId = domain.correlationId,
                 status = domain.status,
                 trackingNumber = domain.trackingNumber,
                 deliveredAt = domain.deliveredAt,

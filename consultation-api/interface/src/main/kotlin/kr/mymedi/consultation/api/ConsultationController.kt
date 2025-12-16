@@ -1,5 +1,6 @@
 package kr.mymedi.consultation.api
 
+import kr.mymedi.consultation.api.request.ConsultationCompleteRequest
 import kr.mymedi.consultation.api.request.ConsultationCreateRequest
 import kr.mymedi.consultation.api.response.ConsultationResponse
 import kr.mymedi.consultation.application.dto.ConsultationCreateDto
@@ -50,6 +51,7 @@ class ConsultationController(
                     userId = request.userId,
                     doctorId = request.doctorId,
                     symptom = request.symptom,
+                    consultationFee = request.consultationFee,
                     scheduledAt = request.scheduledAt,
                 ),
             )
@@ -67,8 +69,9 @@ class ConsultationController(
     @PutMapping("/{id}/complete")
     fun completeConsultation(
         @PathVariable id: Long,
+        @RequestBody request: ConsultationCompleteRequest,
     ): ResponseEntity<ConsultationResponse> {
-        val dto = updateConsultationUseCase.completeConsultation(id)
+        val dto = updateConsultationUseCase.completeConsultation(id, request.prescription)
         return ResponseEntity.ok(ConsultationResponse.from(dto))
     }
 

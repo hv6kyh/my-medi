@@ -6,6 +6,7 @@ import com.linecorp.kotlinjdsl.support.spring.data.jpa.extension.createQuery
 import jakarta.persistence.EntityManager
 import kr.mymedi.payment.application.port.outbound.PaymentProjection
 import kr.mymedi.payment.domain.Payment
+import kr.mymedi.payment.domain.PaymentReferenceType
 import kr.mymedi.payment.domain.PaymentStatus
 import kr.mymedi.payment.infrastructure.persistence.entity.PaymentEntity
 import org.springframework.stereotype.Repository
@@ -15,12 +16,15 @@ class PaymentProjectionAdapter(
     private val entityManager: EntityManager,
     private val jpqlRenderContext: JpqlRenderContext,
 ) : PaymentProjection {
-    override fun findByConsultationId(consultationId: Long): Payment? {
+    override fun findByReference(referenceType: PaymentReferenceType, referenceId: Long): Payment? {
         val query =
             jpql {
                 select(entity(PaymentEntity::class))
                     .from(entity(PaymentEntity::class))
-                    .where(path(PaymentEntity::consultationId).eq(consultationId))
+                    .where(
+                        path(PaymentEntity::referenceType).eq(referenceType)
+                            .and(path(PaymentEntity::referenceId).eq(referenceId))
+                    )
             }
         return entityManager.createQuery(query, jpqlRenderContext)
             .resultList

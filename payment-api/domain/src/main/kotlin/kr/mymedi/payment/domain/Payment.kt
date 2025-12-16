@@ -5,11 +5,13 @@ import java.time.LocalDateTime
 
 data class Payment(
     val id: Long? = null,
-    val consultationId: Long,
     val userId: Long,
     val amount: BigDecimal,
+    val referenceType: PaymentReferenceType,
+    val referenceId: Long,
+    val correlationId: String,
     val status: PaymentStatus = PaymentStatus.PENDING,
-    val paymentMethod: PaymentMethod,
+    val paymentMethod: PaymentMethod = PaymentMethod.CREDIT_CARD,
     val paidAt: LocalDateTime? = null,
     val createdAt: LocalDateTime = LocalDateTime.now(),
     val updatedAt: LocalDateTime = LocalDateTime.now(),
@@ -57,4 +59,9 @@ enum class PaymentMethod {
     CREDIT_CARD,
     BANK_TRANSFER,
     MOBILE_PAYMENT,
+}
+
+enum class PaymentReferenceType {
+    CONSULTATION_FEE,
+    DISPENSING_FEE,
 }

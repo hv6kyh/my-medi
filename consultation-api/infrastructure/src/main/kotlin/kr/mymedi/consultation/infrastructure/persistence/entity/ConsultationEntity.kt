@@ -10,6 +10,7 @@ import jakarta.persistence.Id
 import jakarta.persistence.Table
 import kr.mymedi.consultation.domain.Consultation
 import kr.mymedi.consultation.domain.ConsultationStatus
+import java.math.BigDecimal
 import java.time.LocalDateTime
 
 @Entity
@@ -24,6 +25,10 @@ class ConsultationEntity(
     val doctorId: Long,
     @Column(nullable = false, length = 1000)
     val symptom: String,
+    @Column(nullable = false, precision = 10, scale = 2)
+    val consultationFee: BigDecimal = BigDecimal.ZERO,
+    @Column(length = 2000)
+    val prescription: String? = null,
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     val status: ConsultationStatus,
@@ -41,6 +46,8 @@ class ConsultationEntity(
             userId = userId,
             doctorId = doctorId,
             symptom = symptom,
+            consultationFee = consultationFee,
+            prescription = prescription,
             status = status,
             scheduledAt = scheduledAt,
             completedAt = completedAt,
@@ -56,6 +63,8 @@ class ConsultationEntity(
                 userId = domain.userId,
                 doctorId = domain.doctorId,
                 symptom = domain.symptom,
+                consultationFee = domain.consultationFee,
+                prescription = domain.prescription,
                 status = domain.status,
                 scheduledAt = domain.scheduledAt,
                 completedAt = domain.completedAt,

@@ -1,5 +1,6 @@
 package kr.mymedi.consultation.domain
 
+import java.math.BigDecimal
 import java.time.LocalDateTime
 
 data class Consultation(
@@ -7,6 +8,8 @@ data class Consultation(
     val userId: Long,
     val doctorId: Long,
     val symptom: String,
+    val consultationFee: BigDecimal = BigDecimal.ZERO,
+    val prescription: String? = null,
     val status: ConsultationStatus = ConsultationStatus.PENDING,
     val scheduledAt: LocalDateTime,
     val completedAt: LocalDateTime? = null,

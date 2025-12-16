@@ -6,6 +6,7 @@ data class DeliveryCreateCommand(
     val dispensingId: Long,
     val userId: Long,
     val address: String,
+    val correlationId: String,
 )
 
 interface CreateDeliveryUseCase {

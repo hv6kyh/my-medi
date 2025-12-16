@@ -10,6 +10,7 @@ import jakarta.persistence.Id
 import jakarta.persistence.Table
 import kr.mymedi.payment.domain.Payment
 import kr.mymedi.payment.domain.PaymentMethod
+import kr.mymedi.payment.domain.PaymentReferenceType
 import kr.mymedi.payment.domain.PaymentStatus
 import java.math.BigDecimal
 import java.time.LocalDateTime
@@ -21,11 +22,16 @@ class PaymentEntity(
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     val id: Long? = null,
     @Column(nullable = false)
-    val consultationId: Long,
-    @Column(nullable = false)
     val userId: Long,
     @Column(nullable = false, precision = 10, scale = 2)
     val amount: BigDecimal,
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    val referenceType: PaymentReferenceType,
+    @Column(nullable = false)
+    val referenceId: Long,
+    @Column(nullable = false)
+    val correlationId: String,
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     val status: PaymentStatus,
@@ -41,9 +47,11 @@ class PaymentEntity(
     fun toDomain(): Payment {
         return Payment(
             id = id,
-            consultationId = consultationId,
             userId = userId,
             amount = amount,
+            referenceType = referenceType,
+            referenceId = referenceId,
+            correlationId = correlationId,
             status = status,
             paymentMethod = paymentMethod,
             paidAt = paidAt,
@@ -56,9 +64,11 @@ class PaymentEntity(
         fun from(domain: Payment): PaymentEntity {
             return PaymentEntity(
                 id = domain.id,
-                consultationId = domain.consultationId,
                 userId = domain.userId,
                 amount = domain.amount,
+                referenceType = domain.referenceType,
+                referenceId = domain.referenceId,
+                correlationId = domain.correlationId,
                 status = domain.status,
                 paymentMethod = domain.paymentMethod,
                 paidAt = domain.paidAt,

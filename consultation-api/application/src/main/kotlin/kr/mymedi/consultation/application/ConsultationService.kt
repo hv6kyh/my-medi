@@ -7,6 +7,7 @@ import kr.mymedi.consultation.application.dto.ConsultationDto
 import kr.mymedi.consultation.application.port.inbound.CreateConsultationUseCase
 import kr.mymedi.consultation.application.port.inbound.GetConsultationUseCase
 import kr.mymedi.consultation.application.port.inbound.UpdateConsultationUseCase
+import kr.mymedi.consultation.application.port.outbound.ConsultationEventPublisher
 import kr.mymedi.consultation.application.port.outbound.ConsultationProjection
 import kr.mymedi.consultation.application.port.outbound.ConsultationRepository
 import kr.mymedi.consultation.domain.Consultation
@@ -18,6 +19,7 @@ import org.springframework.transaction.annotation.Transactional
 class ConsultationService(
     private val consultationRepository: ConsultationRepository,
     private val consultationProjection: ConsultationProjection,
+    private val consultationEventPublisher: ConsultationEventPublisher,
 ) : CreateConsultationUseCase,
     GetConsultationUseCase,
     UpdateConsultationUseCase {
@@ -40,6 +42,7 @@ class ConsultationService(
                 userId = dto.userId,
                 doctorId = dto.doctorId,
                 symptom = dto.symptom,
+                consultationFee = dto.consultationFee,
                 scheduledAt = dto.scheduledAt,
             )
         val saved = consultationRepository.save(consultation)
@@ -57,12 +60,22 @@ class ConsultationService(
     }
 
     @Transactional
-    override fun completeConsultation(id: Long): ConsultationDto {
+    override fun completeConsultation(id: Long, prescription: String): ConsultationDto {
         val consultation =
             consultationRepository.findById(id)
                 ?: throw BusinessException(ErrorCode.CONSULTATION_NOT_FOUND)
-        val completed = consultation.complete()
+        val completed = consultation.complete().copy(prescription = prescription)
         val saved = consultationRepository.save(completed)
+
+        consultationEventPublisher.publishConsultationCompleted(
+            consultationId = saved.id!!,
+            userId = saved.userId,
+            doctorId = saved.doctorId,
+            consultationFee = saved.consultationFee,
+            prescription = saved.prescription ?: "",
+            correlationId = saved.id.toString(),
+        )
+
         return ConsultationDto.from(saved)
     }
 
